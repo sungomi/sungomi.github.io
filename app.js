@@ -1,6 +1,6 @@
 (() => {
-  const STORAGE_CONFIG_KEY = "sungomi_arc_config_v6";
-  const STORAGE_PROJECTS_KEY = "sungomi_arc_projects_v6";
+  const STORAGE_CONFIG_KEY = "sungomi_arc_config_v7";
+  const STORAGE_PROJECTS_KEY = "sungomi_arc_projects_v7";
 
   const PLATFORM_ICONS = {
     macos: {

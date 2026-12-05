@@ -1,9 +1,9 @@
 window.SITE_CONFIG = {
-  brandName: "썬곰이",
+  brandName: "SunGomi",
   heroTitle: "앱 · 게임",
   heroSubtitle: "직접 만든 데스크톱 앱과 웹 게임.",
   creator: {
-    name: "썬곰이",
+    name: "SunGomi",
     links: [
       { label: "GitHub", url: "https://github.com/sungomi" },
     ],
