@@ -12,6 +12,74 @@ window.SITE_CONFIG = {
 
 window.PROJECTS = [
   {
+    id: "tabflow",
+    title: "TabFlow",
+    category: "program",
+    categoryLabel: "APP",
+    platforms: ["windows", "web"],
+    tagline: "PC 옆 안드로이드 태블릿을 보조 화면·컨트롤 패널로 쓰는 앱",
+    description:
+      "태블릿에서 PC 상태 확인, 미디어 조작, 단축키·프로그램 실행, Claude Code·Codex·Antigravity 에이전트 상태 모니터링을 지원합니다. 외부 서버 없이 로컬 네트워크로만 통신합니다.",
+    tags: ["Windows", "Android", "Chrome", "Local"],
+    accentColor: "#2563eb",
+    imageUrl: "./images/tabflow.png",
+    videoUrl: "",
+    stats: [
+      { label: "유형", value: "보조 화면 · 컨트롤 패널" },
+      { label: "통신", value: "로컬 네트워크" },
+      { label: "플랫폼", value: "Windows / Android" },
+    ],
+    links: [
+      { label: "홈페이지", url: "https://sungomi.github.io/tabflow/", primary: true },
+      { label: "다운로드", url: "https://github.com/sungomi/tabflow/releases/latest", primary: false },
+      { label: "GitHub", url: "https://github.com/sungomi/tabflow", primary: false },
+    ],
+  },
+  {
+    id: "SideComment",
+    title: "SideComment",
+    category: "webapp",
+    categoryLabel: "EXT",
+    platforms: ["web"],
+    tagline: "유튜브 영상을 보면서 댓글을 옆에 띄워 보는 크롬 확장",
+    description:
+      "유튜브 재생 화면 옆에 댓글창을 나란히 배치해 스크롤 없이 영상과 댓글을 동시에 볼 수 있는 Chrome 확장 프로그램입니다.",
+    tags: ["Chrome Extension", "YouTube", "JavaScript"],
+    accentColor: "#ef4444",
+    imageUrl: "./images/sidecomment.png",
+    videoUrl: "",
+    stats: [
+      { label: "유형", value: "Chrome 확장 프로그램" },
+      { label: "대상", value: "YouTube" },
+      { label: "플랫폼", value: "웹 브라우저" },
+    ],
+    links: [
+      { label: "GitHub", url: "https://github.com/sungomi/SideComment", primary: true },
+    ],
+  },
+  {
+    id: "spass2csv",
+    title: "spass2csv",
+    category: "program",
+    categoryLabel: "APP",
+    platforms: ["windows"],
+    tagline: "삼성 패스(.spass) 비밀번호를 CSV로 변환하는 도구",
+    description:
+      "삼성 패스에서 내보낸 .spass 파일을 복호화해 CSV로 변환합니다. 변환된 파일을 Mac '암호' 앱이나 Chrome 비밀번호 관리자로 바로 가져올 수 있습니다. (Android APK · Windows EXE 제공)",
+    tags: ["Android", "Windows", "Samsung Pass"],
+    accentColor: "#0f172a",
+    imageUrl: "./images/spass2csv.png",
+    videoUrl: "",
+    stats: [
+      { label: "유형", value: "비밀번호 마이그레이션" },
+      { label: "형식", value: ".spass → .csv" },
+      { label: "플랫폼", value: "Android / Windows" },
+    ],
+    links: [
+      { label: "GitHub", url: "https://github.com/sungomi/spass2csv", primary: true },
+    ],
+  },
+  {
     id: "NoopToken",
     title: "NoopToken",
     category: "program",
@@ -193,6 +261,30 @@ window.PROJECTS = [
     ],
     links: [
       { label: "GitHub", url: "https://github.com/sungomi/menhera-chat-game", primary: true },
+    ],
+  },
+  {
+    id: "trend-quiz",
+    title: "이번 주 정산",
+    category: "game",
+    categoryLabel: "GAME",
+    platforms: ["web"],
+    status: "draft",
+    hidden: true,
+    tagline: "정치·시사·코인·주식 이슈로 겨루는 주간 예측 퀴즈 웹앱",
+    description:
+      "카테고리별 실시간 이슈 마켓과 주간 순위 경쟁을 제공하는 웹 예측 게임입니다.",
+    tags: ["HTML", "Web App"],
+    accentColor: "#ef4444",
+    imageUrl: "./images/trend-quiz.png",
+    videoUrl: "",
+    stats: [
+      { label: "장르", value: "이슈 예측" },
+      { label: "플랫폼", value: "웹 브라우저" },
+    ],
+    links: [
+      { label: "열기", url: "https://sungomi.github.io/trend-quiz/", primary: true },
+      { label: "GitHub", url: "https://github.com/sungomi/trend-quiz", primary: false },
     ],
   },
 ];
