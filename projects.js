@@ -1,9 +1,9 @@
 window.SITE_CONFIG = {
-  brandName: "sungomi",
+  brandName: "썬곰이",
   heroTitle: "앱 · 게임",
   heroSubtitle: "직접 만든 데스크톱 앱과 웹 게임.",
   creator: {
-    name: "sungomi",
+    name: "썬곰이",
     links: [
       { label: "GitHub", url: "https://github.com/sungomi" },
     ],
@@ -76,7 +76,9 @@ window.PROJECTS = [
       { label: "플랫폼", value: "Android / Windows" },
     ],
     links: [
-      { label: "GitHub", url: "https://github.com/sungomi/spass2csv", primary: true },
+      { label: "Android (.apk)", url: "https://github.com/sungomi/spass2csv/raw/main/spass2csv.apk", primary: true },
+      { label: "Windows (.exe)", url: "https://github.com/sungomi/spass2csv/raw/main/spass2csv.exe", primary: false },
+      { label: "GitHub", url: "https://github.com/sungomi/spass2csv", primary: false },
     ],
   },
   {
