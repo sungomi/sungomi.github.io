@@ -169,8 +169,8 @@ window.PROJECTS = [
       { label: "플랫폼", value: "모바일 / PC 웹" },
     ],
     links: [
-      { label: "플레이", url: "https://sungomi.github.io/sunbit/", primary: true },
-      { label: "GitHub", url: "https://github.com/sungomi/sunbit", primary: false },
+      { label: "플레이", url: "https://sungomi.github.io/Sunbit/", primary: true },
+      { label: "GitHub", url: "https://github.com/sungomi/Sunbit", primary: false },
     ],
   },
   {
