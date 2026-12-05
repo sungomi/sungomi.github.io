@@ -690,6 +690,27 @@
   gap: 8px;
 }
 
+.token-help-link {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.token-help-link:hover {
+  text-decoration: underline;
+}
+
+.field-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.adm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .settings-footer {
   display: flex;
   justify-content: flex-end;

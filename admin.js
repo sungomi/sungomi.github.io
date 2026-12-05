@@ -1,6 +1,10 @@
 (() => {
   const STORAGE_CONFIG_KEY = "sungomi_arc_config_v4";
   const STORAGE_PROJECTS_KEY = "sungomi_arc_projects_v4";
+  const STORAGE_GH_TOKEN_KEY = "sungomi_gh_token_v1";
+  const GH_OWNER = "sungomi";
+  const GH_REPO = "sungomi.github.io";
+  const GH_BRANCH = "main";
   const SESSION_AUTH_KEY = "sungomi_admin_unlocked_v1";
   const EXPECTED_HASH = "c2aedfe4e480f615caa9055bbf823ab7d3b84b50a9f39b91744d582d4d5ee71c";
 
@@ -117,6 +121,7 @@
   const addLinkBtn = document.getElementById("addLinkBtn");
 
   const exportJsBtn = document.getElementById("exportJsBtn");
+  const publishGithubBtn = document.getElementById("publishGithubBtn");
   const exportJsonBtn = document.getElementById("exportJsonBtn");
   const importJsonInput = document.getElementById("importJsonInput");
   const resetDefaultBtn = document.getElementById("resetDefaultBtn");
@@ -127,6 +132,7 @@
   const cfgBrandName = document.getElementById("cfgBrandName");
   const cfgHeroTitle = document.getElementById("cfgHeroTitle");
   const cfgHeroSubtitle = document.getElementById("cfgHeroSubtitle");
+  const cfgGithubToken = document.getElementById("cfgGithubToken");
   const cfgLinksBuilder = document.getElementById("cfgLinksBuilder");
   const addCfgLinkBtn = document.getElementById("addCfgLinkBtn");
   const toastContainer = document.getElementById("toastContainer");
@@ -609,8 +615,115 @@
     syncFormToProject();
     const jsContent = `window.SITE_CONFIG = ${JSON.stringify(siteConfig, null, 2)};\n\nwindow.PROJECTS = ${JSON.stringify(projects, null, 2)};\n`;
     downloadFile("projects.js", jsContent, "application/javascript");
-    showToast("projects.js 저장 완료");
+    showToast("projects.js 다운로드 완료");
   });
+
+  // ===== GitHub 직접 반영 (Git Data API 단일 커밋) =====
+  async function ghFetch(path, token, options = {}) {
+    const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}${path}`, {
+      ...options,
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        ...(options.headers || {}),
+      },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.message || `GitHub API 오류 (${res.status})`);
+    }
+    return data;
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+
+  async function publishToGithub() {
+    const token = (localStorage.getItem(STORAGE_GH_TOKEN_KEY) || "").trim();
+    if (!token) {
+      openSettingsModal();
+      setTimeout(() => cfgGithubToken.focus(), 50);
+      showToast("GitHub 토큰(PAT)을 먼저 입력하세요.");
+      return;
+    }
+
+    clearTimeout(autosaveTimer);
+    syncFormToProject();
+    persistAll();
+
+    const origText = publishGithubBtn.textContent;
+    publishGithubBtn.disabled = true;
+    publishGithubBtn.textContent = "반영 중...";
+
+    try {
+      const refData = await ghFetch(`/git/ref/heads/${GH_BRANCH}`, token);
+      const latestCommitSha = refData.object.sha;
+      const commitData = await ghFetch(`/git/commits/${latestCommitSha}`, token);
+      const baseTreeSha = commitData.tree.sha;
+
+      const treeItems = [];
+
+      // 로컬 업로드 이미지(data:image/...)가 있으면 images/ 폴더에 파일로 함께 커밋
+      for (const p of projects) {
+        if (typeof p.imageUrl === "string" && p.imageUrl.startsWith("data:image/")) {
+          const m = p.imageUrl.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/);
+          if (m) {
+            const rawExt = m[1].toLowerCase().replace("jpeg", "jpg").replace("svg+xml", "svg");
+            const safeId = String(p.id || "item").replace(/[^a-zA-Z0-9_-]/g, "-");
+            const imgPath = `images/${safeId}.${rawExt}`;
+            const blob = await ghFetch("/git/blobs", token, {
+              method: "POST",
+              body: JSON.stringify({ content: m[2], encoding: "base64" }),
+            });
+            treeItems.push({ path: imgPath, mode: "100644", type: "blob", sha: blob.sha });
+            p.imageUrl = `./${imgPath}`;
+          }
+        }
+      }
+
+      const jsContent = `window.SITE_CONFIG = ${JSON.stringify(siteConfig, null, 2)};\n\nwindow.PROJECTS = ${JSON.stringify(projects, null, 2)};\n`;
+      const jsBlob = await ghFetch("/git/blobs", token, {
+        method: "POST",
+        body: JSON.stringify({ content: utf8ToBase64(jsContent), encoding: "base64" }),
+      });
+      treeItems.push({ path: "projects.js", mode: "100644", type: "blob", sha: jsBlob.sha });
+
+      const newTree = await ghFetch("/git/trees", token, {
+        method: "POST",
+        body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems }),
+      });
+
+      const newCommit = await ghFetch("/git/commits", token, {
+        method: "POST",
+        body: JSON.stringify({
+          message: "Update projects via admin",
+          tree: newTree.sha,
+          parents: [latestCommitSha],
+        }),
+      });
+
+      await ghFetch(`/git/refs/heads/${GH_BRANCH}`, token, {
+        method: "PATCH",
+        body: JSON.stringify({ sha: newCommit.sha }),
+      });
+
+      persistAll();
+      if (selectedIndex >= 0) selectProject(selectedIndex);
+      showToast("GitHub 반영 완료! (1~2분 후 사이트에 적용됩니다)");
+    } catch (err) {
+      showToast(`반영 실패: ${err.message}`);
+    } finally {
+      publishGithubBtn.disabled = false;
+      publishGithubBtn.textContent = origText;
+    }
+  }
+
+  publishGithubBtn.addEventListener("click", publishToGithub);
 
   exportJsonBtn.addEventListener("click", () => {
     syncFormToProject();
@@ -678,15 +791,18 @@
     settingsBackdrop.setAttribute("aria-hidden", "true");
   }
 
-  siteSettingsBtn.addEventListener("click", () => {
+  function openSettingsModal() {
     cfgBrandName.value = siteConfig.brandName || "";
     cfgHeroTitle.value = siteConfig.heroTitle || "";
     cfgHeroSubtitle.value = siteConfig.heroSubtitle || "";
+    cfgGithubToken.value = localStorage.getItem(STORAGE_GH_TOKEN_KEY) || "";
     siteConfig.creator = siteConfig.creator || { name: "sungomi", links: [] };
     renderCfgLinks();
     settingsBackdrop.classList.add("open");
     settingsBackdrop.setAttribute("aria-hidden", "false");
-  });
+  }
+
+  siteSettingsBtn.addEventListener("click", openSettingsModal);
 
   addCfgLinkBtn.addEventListener("click", () => {
     siteConfig.creator = siteConfig.creator || { name: "sungomi", links: [] };
@@ -703,6 +819,9 @@
     siteConfig.brandName = cfgBrandName.value.trim();
     siteConfig.heroTitle = cfgHeroTitle.value.trim();
     siteConfig.heroSubtitle = cfgHeroSubtitle.value.trim();
+    const tok = cfgGithubToken.value.trim();
+    if (tok) localStorage.setItem(STORAGE_GH_TOKEN_KEY, tok);
+    else localStorage.removeItem(STORAGE_GH_TOKEN_KEY);
     persistAll();
     closeSettings();
     showToast("설정 저장됨");

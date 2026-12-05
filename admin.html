@@ -9,8 +9,8 @@
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
   />
-  <link rel="stylesheet" href="./styles.css?v=6" />
-  <link rel="stylesheet" href="./admin.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./admin.css?v=7" />
 </head>
 <body class="admin-body admin-locked">
   <!-- 비밀번호 잠금 화면 -->
@@ -48,6 +48,9 @@
       <button class="adm-btn" id="siteSettingsBtn">설정</button>
       <button class="adm-btn" id="exportJsBtn" title="GitHub에 올릴 projects.js 파일 다운로드">
         projects.js 다운로드
+      </button>
+      <button class="adm-btn primary" id="publishGithubBtn" title="수정 내용을 GitHub 저장소에 바로 반영">
+        GitHub 반영
       </button>
       <button class="adm-btn ghost" id="lockAdminBtn" title="잠금">잠금</button>
     </div>
@@ -229,6 +232,28 @@
         <div class="settings-divider"></div>
 
         <div class="field">
+          <div class="block-head">
+            <label for="cfgGithubToken">GitHub 연동 토큰 (PAT)</label>
+            <a
+              class="token-help-link"
+              href="https://github.com/settings/tokens/new?scopes=repo&description=sungomi-admin"
+              target="_blank"
+              rel="noopener noreferrer"
+            >토큰 발급 ↗</a>
+          </div>
+          <input
+            type="password"
+            id="cfgGithubToken"
+            class="adm-input"
+            placeholder="ghp_... 또는 github_pat_..."
+            autocomplete="off"
+          />
+          <small class="field-note">이 브라우저에만 저장되며, 'GitHub 반영' 버튼으로 바로 커밋·배포합니다.</small>
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <div class="field">
           <label>데이터 관리</label>
           <div class="data-tools">
             <button type="button" class="adm-btn small" id="exportJsonBtn">JSON 백업</button>
@@ -249,8 +274,8 @@
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="./projects.js?v=6"></script>
-  <script src="./media-store.js?v=6"></script>
-  <script src="./admin.js?v=6"></script>
+  <script src="./projects.js?v=7"></script>
+  <script src="./media-store.js?v=7"></script>
+  <script src="./admin.js?v=7"></script>
 </body>
 </html>
