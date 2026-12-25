@@ -287,7 +287,7 @@ window.PROJECTS = [
     tags: ["Three.js", "WebSocket", "멀티플레이"],
     accentColor: "#6fb1ff",
     color: "#dfe9f2",
-    imageUrl: "./images/kwangwoon.webp",
+    imageUrl: "./images/kwangwoon-lobby.webp",
     videoUrl: "",
     features: [
       { title: "진짜 캠퍼스", text: "비마관, 참빛관, 새빛관, 누리관까지 지형과 건물을 실제 위치대로 옮겼습니다. 건물 안과 옥상에도 들어갈 수 있습니다." },
@@ -296,8 +296,8 @@ window.PROJECTS = [
       { title: "자기장과 보급", text: "좁혀지는 자기장을 피해 이동하고, 보급 상자에서 전설 무기를 노립니다." },
     ],
     gallery: [
+      { src: "./images/kwangwoon-lobby.webp", alt: "게임에 처음 접속하면 보이는 시작 화면" },
       { src: "./images/kwangwoon.webp", alt: "하늘에서 내려다본 눈 덮인 광운대 캠퍼스" },
-      { src: "./images/kwangwoon-lobby.webp", alt: "게임 시작 화면과 조작법" },
     ],
     note: "무료 서버라 한동안 아무도 없었다면 처음 열릴 때 1분쯤 걸릴 수 있습니다. 지도 데이터 © OpenStreetMap contributors.",
     stats: [
