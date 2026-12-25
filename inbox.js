@@ -22,64 +22,116 @@
     if (!res.ok) throw new Error(`저장 실패 ${res.status}`);
   }
 
+  const count = (s) => [...s].length;
+
   const KINDS = {
     testers: {
+      title: "테스트 신청",
       html: `
-        <h3>먼저 써 보기</h3>
         <p>안드로이드 테스터를 찾고 있습니다. Play 스토어에서 쓰는 구글 계정 이메일을 남기면 준비되는 대로 초대합니다. 아이폰과 아이패드는 지원하지 않습니다.</p>
-        <div class="ask row">
-          <input type="email" name="email" required maxlength="100" autocomplete="email" placeholder="이메일" aria-label="구글 계정 이메일" />
-          <button class="btn" type="submit">신청하기</button>
+        <label class="field">이메일
+          <input type="email" name="email" required autocomplete="email" placeholder="name@gmail.com" />
+        </label>
+        <div class="terms">
+          <strong>개인정보 수집·이용 안내</strong>
+          <ul>
+            <li>수집 항목: 이메일 주소</li>
+            <li>이용 목적: 앱 테스트 초대와 안내</li>
+            <li>보관 기간: 테스트가 끝나면 삭제</li>
+          </ul>
+          <p>동의하지 않을 수 있지만, 그러면 테스트를 신청할 수 없습니다.</p>
         </div>
-        <p class="small">이메일은 테스트 초대와 안내에만 쓰고, 테스트가 끝나면 삭제합니다. 신청하면 이에 동의하는 것으로 봅니다.</p>`,
+        <label class="agree"><input type="checkbox" name="agree" required /> <span>개인정보 수집·이용에 동의합니다. (필수)</span></label>`,
+      field: "email",
+      max: 40,
+      send: "신청하기",
       done: "신청했습니다. 준비되면 메일로 초대하겠습니다.",
-      values: (el) => ({ email: el.email.value.trim().toLowerCase() }),
+      values: (v) => ({ email: v.toLowerCase() }),
     },
     reports: {
+      title: "버그 신고",
       html: `
-        <h3>오류 신고</h3>
-        <p>어디서 무엇을 하다가 문제가 생겼는지 적어 주세요.</p>
-        <div class="ask">
-          <textarea name="text" required maxlength="1000" rows="4" placeholder="예: 새빛관 옥상에서 뛰어내렸더니 바닥 아래로 떨어졌어요" aria-label="오류 내용"></textarea>
-          <div class="row">
-            <input type="text" name="contact" maxlength="100" placeholder="답장받을 연락처 (선택)" aria-label="답장받을 연락처 (선택)" />
-            <button class="btn" type="submit">보내기</button>
-          </div>
-        </div>
-        <p class="small">원인을 찾기 위해 브라우저와 화면 크기 정보를 함께 보냅니다. 연락처는 답장에만 쓰고, 처리가 끝나면 삭제합니다.</p>`,
+        <p>어디서 무엇이 이상했는지 짧게 적어 주세요.</p>
+        <label class="field">내용
+          <textarea name="text" required rows="2" placeholder="예: 새빛관 옥상에서 바닥으로 빠져요"></textarea>
+        </label>
+        <p class="small">원인을 찾기 위해 브라우저 종류와 화면 크기를 함께 보냅니다. 이름이나 연락처는 받지 않습니다.</p>`,
+      field: "text",
+      max: 30,
+      send: "신고 보내기",
       done: "보냈습니다. 알려 주셔서 고맙습니다.",
-      values: (el) => ({
-        text: el.text.value.trim(),
-        contact: el.contact.value.trim(),
-        device: `${innerWidth}x${innerHeight} ${navigator.userAgent}`.slice(0, 300),
-      }),
+      // contact는 Firestore 규칙에 있는 항목이라 빈 값으로 보냅니다
+      values: (v) => ({ text: v, contact: "", device: `${innerWidth}x${innerHeight} ${navigator.userAgent}`.slice(0, 300) }),
     },
   };
 
-  window.Inbox = {
-    html: (kind) => (KINDS[kind] ? `<form class="inbox" id="inbox">${KINDS[kind].html}<p class="result" role="status"></p></form>` : ""),
-    bind(form, kind, app) {
-      const { values, done } = KINDS[kind];
-      const result = form.querySelector(".result");
-      const button = form.querySelector("button");
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const data = values(form.elements);
-        if (data.text === "") {
-          result.textContent = "내용을 적어 주세요.";
-          return;
-        }
-        button.disabled = true;
-        result.textContent = "보내는 중…";
-        try {
-          await save(kind, { app, ...data });
-          form.querySelector(".ask").hidden = true;
-          result.textContent = done;
-        } catch {
-          result.textContent = "보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
-          button.disabled = false;
-        }
-      });
-    },
-  };
+  const dialog = document.getElementById("inbox");
+  const body = document.getElementById("inboxBody");
+
+  function open(kind, app, appTitle) {
+    const k = KINDS[kind];
+    body.innerHTML = `
+      <form novalidate>
+        <h2 id="inboxTitle">${k.title}</h2>
+        <p class="which"></p>
+        ${k.html}
+        <button class="btn" type="submit">${k.send}</button>
+        <p class="result" role="status"></p>
+      </form>`;
+    const form = body.querySelector("form");
+    form.querySelector(".which").textContent = appTitle;
+    const input = form.elements[k.field];
+    const agree = form.elements.agree;
+    const button = form.querySelector("button");
+    const result = form.querySelector(".result");
+    input.insertAdjacentHTML("afterend", `<span class="count"></span>`);
+    const counter = form.querySelector(".count");
+
+    // 붙여 넣은 이메일이 조용히 잘려 다른 주소가 되지 않도록, 입력을 자르지 않고 넘친 것을 알려 줍니다.
+    const update = () => {
+      const n = count(input.value.trim());
+      counter.textContent = `${n} / ${k.max}자`;
+      counter.classList.toggle("over", n > k.max);
+      result.textContent = "";
+    };
+    input.addEventListener("input", update);
+    update();
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const value = input.value.trim();
+      const problem = !value
+        ? [input, kind === "testers" ? "이메일을 적어 주세요." : "내용을 적어 주세요."]
+        : count(value) > k.max
+          ? [input, `${k.max}자까지만 보낼 수 있습니다.`]
+          : kind === "testers" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)
+            ? [input, "이메일 주소를 다시 확인해 주세요."]
+            : agree && !agree.checked
+              ? [agree, "개인정보 수집·이용에 동의해야 신청할 수 있습니다."]
+              : null;
+      if (problem) {
+        result.textContent = problem[1];
+        problem[0].focus();
+        return;
+      }
+      button.disabled = true;
+      result.textContent = "보내는 중…";
+      try {
+        await save(kind, { app, ...k.values(value) });
+        form.classList.add("sent");
+        result.textContent = k.done;
+      } catch {
+        result.textContent = "보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
+        button.disabled = false;
+      }
+    });
+    dialog.showModal();
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-inbox]");
+    if (b) open(b.dataset.inbox, b.dataset.app, b.dataset.title);
+  });
+  document.getElementById("inboxClose").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => { body.innerHTML = ""; });
 })();

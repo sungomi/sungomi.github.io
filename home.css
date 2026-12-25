@@ -211,17 +211,26 @@ html:has(dialog[open]) { overflow: hidden; }
   .trio .game:not(.lead) .acts { grid-row: 1 / span 2; grid-column: 2; margin: 0; }
 }
 
-/* 테스트 신청, 오류 신고 */
-.inbox { margin-top: 28px; padding: 22px 24px; border-radius: 20px; border: 2px solid var(--line); }
-.inbox h3 { font-size: 20px; font-weight: 750; }
-.inbox p { margin-top: 8px; max-width: 40em; }
-.inbox .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.inbox .ask[hidden] { display: none; }
-.inbox input { flex: 1 1 220px; min-width: 0; min-height: 46px; padding: 0 18px; border: 2px solid var(--line); border-radius: 23px; font: inherit; font-size: 16px; background: var(--bg); color: var(--ink); }
-.inbox .btn { border: 0; cursor: pointer; font-family: inherit; }
-.inbox .btn:disabled { opacity: .6; cursor: default; }
-.inbox .small { font-size: 14px; color: var(--soft); }
-.inbox .result:empty { display: none; }
-.inbox .result { font-weight: 700; }
-.app .acts button.btn { border: 0; cursor: pointer; font-family: inherit; }
-.inbox textarea { display: block; width: 100%; margin-top: 16px; padding: 14px 18px; border: 2px solid var(--line); border-radius: 18px; font: inherit; font-size: 16px; background: var(--bg); color: var(--ink); resize: vertical; }
+/* 테스트 신청, 버그 신고: 보내는 창 */
+.acts button.btn { border: 0; cursor: pointer; font-family: inherit; }
+#inbox { width: min(480px, 100% - 32px); }
+#inboxBody form { padding: 30px 30px 32px; }
+#inbox h2 { font-size: 28px; line-height: 1.2; font-weight: 800; padding-right: 56px; }
+#inbox .which { color: var(--soft); font-weight: 650; margin-top: 4px; }
+#inbox p { margin-top: 14px; }
+#inbox .field { position: relative; display: block; margin-top: 20px; font-weight: 700; }
+#inbox input[type="email"], #inbox textarea { display: block; width: 100%; margin-top: 8px; padding: 12px 16px; border: 2px solid var(--line); border-radius: 16px; font: inherit; font-weight: 500; font-size: 16px; background: var(--bg); color: var(--ink); resize: none; }
+#inbox .count { position: absolute; top: 0; right: 2px; font-weight: 500; font-size: 14px; line-height: 26px; color: var(--soft); }
+#inbox .count.over { color: #d3341f; font-weight: 700; }
+#inbox .terms { margin-top: 18px; padding: 16px 18px; border-radius: 16px; font-size: 15px; background: color-mix(in srgb, var(--sun-disc) 24%, var(--bg)); }
+#inbox .terms ul { margin: 6px 0 0; padding-left: 18px; }
+#inbox .terms p { margin-top: 8px; }
+#inbox .agree { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-weight: 700; cursor: pointer; }
+#inbox .agree input { flex: none; width: 22px; height: 22px; accent-color: var(--ink); }
+#inbox .small { font-size: 14px; color: var(--soft); }
+#inbox .btn { width: 100%; margin-top: 20px; border: 0; cursor: pointer; font-family: inherit; --on: var(--ink); --tile: var(--bg); }
+#inbox .btn:disabled { opacity: .6; cursor: default; }
+#inbox .result { font-weight: 700; }
+#inbox .result:empty { display: none; }
+#inbox .sent > :not(h2, .which, .result) { display: none; }
+@media (max-width: 720px) { #inbox { width: 100%; } }

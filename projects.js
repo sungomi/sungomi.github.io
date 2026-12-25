@@ -309,7 +309,6 @@ window.PROJECTS = [
     ],
     links: [
       { label: "플레이", url: "https://kwsurvival.cloud/", primary: true },
-      { label: "GitHub", url: "https://github.com/sungomi/kwangwoon-winter-survival", primary: false },
     ],
   },
   {

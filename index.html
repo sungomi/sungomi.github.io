@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
-  <link rel="stylesheet" href="./home.css?v=13" />
+  <link rel="stylesheet" href="./home.css?v=14" />
 </head>
 <body>
   <header class="hero">
@@ -142,9 +142,16 @@
     <div id="detailBody"></div>
   </dialog>
 
-  <script src="./projects.js?v=17"></script>
+  <dialog id="inbox" aria-labelledby="inboxTitle">
+    <button class="shut" id="inboxClose" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+    <div id="inboxBody"></div>
+  </dialog>
+
+  <script src="./projects.js?v=18"></script>
   <script src="./media-store.js?v=12"></script>
-  <script src="./inbox.js?v=1"></script>
-  <script src="./app.js?v=13"></script>
+  <script src="./inbox.js?v=2"></script>
+  <script src="./app.js?v=14"></script>
 </body>
 </html>
