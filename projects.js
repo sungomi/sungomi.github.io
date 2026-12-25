@@ -281,9 +281,9 @@ window.PROJECTS = [
     category: "game",
     categoryLabel: "GAME",
     platforms: ["web"],
-    tagline: "눈 덮인 광운대 캠퍼스에서 벌이는 실시간 3D 배틀로얄",
+    tagline: "눈 덮인 광운대 캠퍼스에서 과 대항으로 겨루는 실시간 3D 슈팅",
     description:
-      "실제 캠퍼스 위로 수송기가 지나갑니다. 원하는 건물이나 옥상에 뛰어내려 무기를 줍고, 같은 링크로 들어온 사람들과 최후의 1인을 겨룹니다.\n\n설치도 가입도 없이 브라우저에서 바로 시작합니다.",
+      "실제 캠퍼스 위로 수송기가 지나갑니다. 원하는 건물이나 옥상에 뛰어내려 무기를 줍고, 같은 링크로 들어온 사람들과 겨룹니다. 쓰러져도 4초 뒤 다른 곳에서 부활하고, 순위는 킬 수로 정합니다.\n\n설치 없이 브라우저에서 Google 계정으로 로그인하면 바로 시작합니다. 언제든 중간에 들어갈 수 있습니다.",
     tags: ["Three.js", "WebSocket", "멀티플레이"],
     accentColor: "#6fb1ff",
     color: "#dfe9f2",
@@ -291,9 +291,10 @@ window.PROJECTS = [
     videoUrl: "",
     features: [
       { title: "진짜 캠퍼스", text: "비마관, 참빛관, 새빛관, 누리관까지 지형과 건물을 실제 위치대로 옮겼습니다. 건물 안과 옥상에도 들어갈 수 있습니다." },
-      { title: "겨울 무기", text: "아이스 AR, 고드름 석궁, 제설 바주카, 손난로 권총. 맨손이면 눈덩이를 던집니다." },
+      { title: "우리 과 캐릭터", text: "닉네임과 과를 고르면 과마다 다른 동물 캐릭터로 참전합니다. 개인과 과의 킬 순위는 한 시간마다 새로 시작합니다." },
+      { title: "무기 12종", text: "모두 권총으로 시작합니다. M416, UMP45, S1897, SLR, 석궁 같은 무기를 캠퍼스에서 줍고, 눈덩이와 섬광탄도 던집니다." },
       { title: "낙하 지점 고르기", text: "수송기에서 언제 뛰어내릴지 직접 정합니다. 고도계를 보며 원하는 건물로 활강합니다." },
-      { title: "자기장과 보급", text: "좁혀지는 자기장을 피해 이동하고, 보급 상자에서 전설 무기를 노립니다." },
+      { title: "보급 상자", text: "가끔 떨어지는 보급 상자에 전설 무기와 3레벨 장비가 들어 있습니다. AWM과 RPG-7은 여기서만 나옵니다." },
     ],
     gallery: [
       { src: "./images/kwangwoon-lobby.webp", alt: "게임에 처음 접속하면 보이는 시작 화면" },
@@ -301,8 +302,8 @@ window.PROJECTS = [
     ],
     note: "무료 서버라 한동안 아무도 없었다면 처음 열릴 때 1분쯤 걸릴 수 있습니다. 지도 데이터 © OpenStreetMap contributors.",
     stats: [
-      { label: "장르", value: "3D 배틀로얄 · PvP" },
-      { label: "조작", value: "PC 키보드 · 마우스 (WASD 이동, Shift 달리기)" },
+      { label: "장르", value: "3D 슈팅 · 실시간 PvP" },
+      { label: "조작", value: "PC 키보드 · 마우스 (WASD 이동, Shift 달리기), 휴대폰 터치" },
     ],
     links: [
       { label: "플레이", url: "https://kwangwoon-winter-survival.onrender.com", primary: true },
