@@ -262,9 +262,8 @@
   // 최신 버전은 GitHub에서 바로 읽습니다. 실패하면 표시하지 않습니다.
   const releases = {};
   async function showRelease(p) {
-    const link = (p.links || []).find((l) => /github\.com\/[^/]+\/[^/]+\/releases/.test(l.url));
-    if (!link) return;
-    const repo = link.url.match(/github\.com\/([^/]+\/[^/]+)\/releases/)[1];
+    const repo = p.releases;
+    if (!repo) return;
     try {
       releases[repo] ||= fetch(`https://api.github.com/repos/${repo}/releases/latest`).then((r) => (r.ok ? r.json() : null));
       const rel = await releases[repo];

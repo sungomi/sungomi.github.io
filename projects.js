@@ -21,6 +21,7 @@ window.SITE_CONFIG = {
 window.PROJECTS = [
   {
     id: "NoopFlow",
+    releases: "sungomi/NoopFlow", // 상세 창에 최신 버전을 보여 줍니다
     title: "NoopFlow",
     category: "program",
     categoryLabel: "APP",
@@ -64,8 +65,7 @@ window.PROJECTS = [
       { label: "지원", value: "Windows 10/11 (x64) · macOS 11+ (Apple Silicon · Intel)" },
     ],
     links: [
-      { label: "다운로드", url: "https://github.com/sungomi/NoopFlow/releases/latest", primary: true },
-      { label: "GitHub", url: "https://github.com/sungomi/NoopFlow", primary: false },
+      { label: "GitHub", url: "https://github.com/sungomi/NoopFlow", primary: true },
     ],
   },
   {
@@ -110,12 +110,12 @@ window.PROJECTS = [
       { label: "언어", value: "한국어 · English" },
     ],
     links: [
-      { label: "Chrome에 추가", url: "https://chromewebstore.google.com/detail/sidecomment/ndnebfffcedihgppkjjmgbmfdmiacnbo", primary: true },
-      { label: "GitHub", url: "https://github.com/sungomi/SideComment", primary: false },
+      { label: "GitHub", url: "https://github.com/sungomi/SideComment", primary: true },
     ],
   },
   {
     id: "NoopToken",
+    releases: "sungomi/NoopToken",
     title: "NoopToken",
     category: "program",
     categoryLabel: "APP",
@@ -163,9 +163,7 @@ window.PROJECTS = [
       { label: "설치", value: "Python 없이 바로 실행" },
     ],
     links: [
-      { label: "Windows용 받기", url: "https://github.com/sungomi/NoopToken/releases/latest/download/NoopToken-Windows.exe", primary: true },
-      { label: "Mac용 받기", url: "https://github.com/sungomi/NoopToken/releases/latest/download/NoopToken-macOS.dmg", primary: true },
-      { label: "GitHub", url: "https://github.com/sungomi/NoopToken", primary: false },
+      { label: "GitHub", url: "https://github.com/sungomi/NoopToken", primary: true },
     ],
   },
   {
@@ -208,9 +206,7 @@ window.PROJECTS = [
       { label: "지원", value: "Android · Windows (.NET Framework 4)" },
     ],
     links: [
-      { label: "Android용 받기", url: "https://github.com/sungomi/spass2csv/raw/main/spass2csv.apk", primary: true },
-      { label: "Windows용 받기", url: "https://github.com/sungomi/spass2csv/raw/main/spass2csv.exe", primary: true },
-      { label: "GitHub", url: "https://github.com/sungomi/spass2csv", primary: false },
+      { label: "GitHub", url: "https://github.com/sungomi/spass2csv", primary: true },
     ],
   },
   {
