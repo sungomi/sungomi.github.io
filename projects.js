@@ -312,6 +312,16 @@ window.PROJECTS = [
     gallery: [
       { src: "./images/kwangwoon-lobby.webp?v=2", alt: "게임에 처음 접속하면 보이는 시작 화면" },
       { src: "./images/kwangwoon.webp?v=2", alt: "하늘에서 내려다본 눈 덮인 광운대 캠퍼스" },
+      { src: "./images/kwangwoon-plane.webp", alt: "수송기를 타고 캠퍼스 위를 날며 뛰어내릴 곳을 고르는 화면" },
+      { src: "./images/kwangwoon-freefall.webp", alt: "수송기에서 뛰어내려 캠퍼스로 떨어지는 모습" },
+      { src: "./images/kwangwoon-parachute.webp", alt: "낙하산을 펴고 농구장 위로 내려오는 모습" },
+      { src: "./images/kwangwoon-fight.webp", alt: "80주년 기념관 앞 광장에서 M416으로 상대를 맞히는 순간" },
+      { src: "./images/kwangwoon-kill.webp", alt: "상대를 쓰러뜨려 1킬을 올리고 순위에 오른 화면" },
+      { src: "./images/kwangwoon-scope.webp", alt: "저격총 AWM 조준경으로 멀리 있는 상대를 보는 화면" },
+      { src: "./images/kwangwoon-gate.webp", alt: "광운대학교 현판이 걸린 복지관 문 앞에서 상대와 마주친 모습" },
+      { src: "./images/kwangwoon-rocket.webp", alt: "길 건너 80주년 기념관 쪽으로 RPG-7을 든 1인칭 화면" },
+      { src: "./images/kwangwoon-zone.webp", alt: "파란 자기장 밖에서 안전구역으로 달려가야 하는 순간" },
+      { src: "./images/kwangwoon-map.webp", alt: "자기장과 다음 구역이 표시된 캠퍼스 지도" },
     ],
     note: "지도 데이터 © OpenStreetMap contributors.",
     stats: [
