@@ -100,14 +100,13 @@
   }
 
   function gameCard(p, i) {
-    const main = (p.links || []).find((l) => l.primary);
     return `
       <article class="game${i === 0 ? " lead" : ""}${p.portrait ? " portrait" : ""}" style="${tileStyle(p)}">
         <div class="pic">${media(p)}</div>
         <div class="txt">
           ${nameRow(p)}
           <p class="tag">${esc(p.tagline)}</p>
-          ${main ? `<div class="acts">${linkBtn(main)}${p.practice ? PRACTICE : ""}</div>` : ""}
+          <div class="acts"><button class="btn" type="button" data-open="${esc(p.id)}" aria-haspopup="dialog">상세 보기</button>${p.practice ? PRACTICE : ""}</div>
         </div>
       </article>`;
   }
