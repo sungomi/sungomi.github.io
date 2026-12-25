@@ -58,6 +58,7 @@
     `<button class="btn line" type="button" data-inbox="${esc(p.inbox)}" data-app="${esc(p.id)}" data-title="${esc(p.title)}">${INBOX_LABEL[p.inbox]}</button>`;
 
   const BADGE = `<span class="badge">출시 예정</span>`;
+  const PRACTICE = `<span class="badge">연습용 · 미완성</span>`;
 
   const points = (p) =>
     p.points && p.points.length
@@ -106,7 +107,7 @@
         <div class="txt">
           ${nameRow(p)}
           <p class="tag">${esc(p.tagline)}</p>
-          ${main ? `<div class="acts">${linkBtn(main)}</div>` : ""}
+          ${main ? `<div class="acts">${linkBtn(main)}${p.practice ? PRACTICE : ""}</div>` : ""}
         </div>
       </article>`;
   }

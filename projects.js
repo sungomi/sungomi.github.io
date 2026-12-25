@@ -375,6 +375,9 @@ window.PROJECTS = [
     tagline: "브라우저에서 바로 하는 롤토체스 시즌 4 시뮬레이터",
     description:
       "AI 7명과 8인 로비에서 마지막까지 살아남는 오토배틀러입니다. 시즌 4의 선택받은 자와 시너지를 게임 엔진이나 외부 라이브러리 없이 구현했습니다.",
+    practice: true,
+    warningTitle: "연습용으로 만든 미완성 게임입니다",
+    warning: ["허술한 부분이 많고, 버그가 있거나 빠진 기능이 있을 수 있습니다. 가볍게 구경해 주세요."],
     tags: ["JavaScript", "Canvas", "Web Audio"],
     accentColor: "#ff9d3c",
     color: "#2a1a4a",
@@ -405,6 +408,9 @@ window.PROJECTS = [
     tagline: "손끝으로 비행 경로를 그려 착륙시키는 항공 관제 게임",
     description:
       "비행기를 끌어 길을 그리고 같은 색 활주로에 방향을 맞춰 내려보냅니다. 하늘은 점점 붐비고 연료는 줄어듭니다. 부딪히거나 연료가 떨어지면 끝입니다.\n\n게임 전체가 HTML 파일 하나입니다.",
+    practice: true,
+    warningTitle: "연습용으로 만든 미완성 게임입니다",
+    warning: ["허술한 부분이 많고, 버그가 있거나 빠진 기능이 있을 수 있습니다. 가볍게 구경해 주세요."],
     tags: ["Canvas", "Web Audio", "HTML 파일 하나"],
     accentColor: "#42d3e8",
     color: "#0f1b30",
