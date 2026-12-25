@@ -243,6 +243,7 @@ window.PROJECTS = [
     id: "tabflow",
     title: "TabFlow",
     soon: true,
+    inbox: "testers",
     category: "program",
     categoryLabel: "APP",
     platforms: ["windows", "android"],
@@ -277,6 +278,7 @@ window.PROJECTS = [
   },
   {
     id: "kwangwoon-winter-survival",
+    inbox: "reports",
     title: "광운대 겨울 서바이벌",
     category: "game",
     categoryLabel: "GAME",

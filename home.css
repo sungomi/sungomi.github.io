@@ -210,3 +210,18 @@ html:has(dialog[open]) { overflow: hidden; }
   .trio .game:not(.lead) .txt { grid-template-columns: minmax(0, 1fr) auto; }
   .trio .game:not(.lead) .acts { grid-row: 1 / span 2; grid-column: 2; margin: 0; }
 }
+
+/* 테스트 신청, 오류 신고 */
+.inbox { margin-top: 28px; padding: 22px 24px; border-radius: 20px; border: 2px solid var(--line); }
+.inbox h3 { font-size: 20px; font-weight: 750; }
+.inbox p { margin-top: 8px; max-width: 40em; }
+.inbox .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.inbox .ask[hidden] { display: none; }
+.inbox input { flex: 1 1 220px; min-width: 0; min-height: 46px; padding: 0 18px; border: 2px solid var(--line); border-radius: 23px; font: inherit; font-size: 16px; background: var(--bg); color: var(--ink); }
+.inbox .btn { border: 0; cursor: pointer; font-family: inherit; }
+.inbox .btn:disabled { opacity: .6; cursor: default; }
+.inbox .small { font-size: 14px; color: var(--soft); }
+.inbox .result:empty { display: none; }
+.inbox .result { font-weight: 700; }
+.app .acts button.btn { border: 0; cursor: pointer; font-family: inherit; }
+.inbox textarea { display: block; width: 100%; margin-top: 16px; padding: 14px 18px; border: 2px solid var(--line); border-radius: 18px; font: inherit; font-size: 16px; background: var(--bg); color: var(--ink); resize: vertical; }

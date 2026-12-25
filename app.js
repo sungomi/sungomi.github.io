@@ -86,7 +86,7 @@
           ${nameRow(p)}
           <p class="tag">${esc(p.tagline)}</p>
           ${points(p)}
-          <div class="acts">${p.soon ? BADGE : primary.map(linkBtn).join("")}${osIcons(p)}</div>
+          <div class="acts">${p.soon ? BADGE : primary.map(linkBtn).join("")}${p.inbox === "testers" ? `<button class="btn line" type="button" data-open="${esc(p.id)}">테스트 신청</button>` : ""}${osIcons(p)}</div>
         </div>
         <div class="shot">${media(p)}</div>
       </article>`;
@@ -214,6 +214,7 @@
         <div class="name">${p.icon ? `<img src="${esc(p.icon)}" alt="" />` : ""}<h2 id="detailTitle">${esc(p.title)}</h2></div>
         <p class="desc">${rich(p.description)}</p>
         <div class="acts">${p.soon ? BADGE : ""}${(p.links || []).map(linkBtn).join("")}${osIcons(p)}<span class="release" id="release"></span></div>
+        ${p.inbox === "testers" ? window.Inbox.html("testers") : ""}
         ${
           p.features && p.features.length
             ? `<div class="feats">${p.features.map((f) => `<div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join("")}</div>`
@@ -228,6 +229,7 @@
           ${(p.stats || []).map((s) => `<dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd>`).join("")}
           ${(p.tags || []).length ? `<dt>키워드</dt><dd>${p.tags.map(esc).join(" · ")}</dd>` : ""}
         </dl>
+        ${p.inbox === "reports" ? window.Inbox.html("reports") : ""}
         ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
       </div>`;
 
@@ -239,6 +241,8 @@
         body.querySelectorAll("[data-shot]").forEach((x) => x.setAttribute("aria-current", String(x === b)));
       })
     );
+
+    if ($("inbox")) window.Inbox.bind($("inbox"), p.inbox, p.id);
 
     if (!detail.open) detail.showModal();
     detail.scrollTop = 0;
