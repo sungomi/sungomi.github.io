@@ -299,7 +299,7 @@ window.PROJECTS = [
     tags: ["Three.js", "WebSocket", "멀티플레이"],
     accentColor: "#6fb1ff",
     color: "#dfe9f2",
-    imageUrl: "./images/kwangwoon-lobby.webp?v=2",
+    imageUrl: "./images/kwangwoon-lobby.webp?v=3",
     videoUrl: "",
     features: [
       { title: "진짜 캠퍼스", text: "비마관, 참빛관, 새빛관, 누리관까지 지형과 건물을 실제 위치대로 옮겼습니다. 건물 안과 옥상에도 들어갈 수 있습니다." },
@@ -310,7 +310,7 @@ window.PROJECTS = [
       { title: "보급 상자", text: "가끔 떨어지는 보급 상자에 전설 무기와 3레벨 장비가 들어 있습니다. AWM과 RPG-7은 여기서만 나옵니다." },
     ],
     gallery: [
-      { src: "./images/kwangwoon-lobby.webp?v=2", alt: "게임에 처음 접속하면 보이는 시작 화면" },
+      { src: "./images/kwangwoon-lobby.webp?v=3", alt: "학과를 고르고 게임을 시작하는 첫 화면" },
       { src: "./images/kwangwoon.webp?v=2", alt: "하늘에서 내려다본 눈 덮인 광운대 캠퍼스" },
       { src: "./images/kwangwoon-square.webp", alt: "큰 크리스마스트리가 선 광장에 모인 과 캐릭터들" },
       { src: "./images/kwangwoon-library.webp", alt: "하늘에서 가까이 내려다본 도서관과 눈 쌓인 광장" },
