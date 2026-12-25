@@ -1,530 +1,325 @@
 (() => {
-  const STORAGE_CONFIG_KEY = "sungomi_arc_config_v7";
-  const STORAGE_PROJECTS_KEY = "sungomi_arc_projects_v7";
+  // projects.js의 구조가 크게 바뀌면 숫자를 올려 예전 임시 저장본이 새 내용을 가리지 않게 합니다. (admin.js와 같아야 함)
+  const STORAGE_CONFIG_KEY = "sungomi_arc_config_v9";
+  const STORAGE_PROJECTS_KEY = "sungomi_arc_projects_v9";
 
-  const PLATFORM_ICONS = {
-    macos: {
-      title: "macOS",
-      svg: `<svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.114 1.85-1 2.96 1.07.08 2.16-.54 2.82-1.34z"/></svg>`,
-    },
-    windows: {
-      title: "Windows",
-      svg: `<svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9 7.35 1.05v-7.05H3v6zm8.25 1.18L21 21v-8.55h-9.75v7.18zm0-15.26v7.23H21V3l-9.75 1.37z"/></svg>`,
-    },
-    ios: {
-      title: "iPhone / iOS",
-      svg: `<svg class="os-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18" r="0.8" fill="currentColor" stroke="none"/></svg>`,
-    },
-    web: {
-      title: "Web",
-      svg: `<svg class="os-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></svg>`,
-    },
+  const OS = {
+    macos: ["macOS", `<path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.500c.73-.83 1.94-1.460 2.940-1.500.13 1.170-.34 2.350-1.040 3.190-.69.85-1.830 1.510-2.950 1.420-.15-1.150.41-2.350 1.050-3.110z"/>`],
+    windows: ["Windows", `<path fill="currentColor" d="M3 5.550 10.350 4.500v7.100H3zm0 12.900 7.350 1.050v-7.050H3zm8.250 1.180L21 21v-8.550h-9.750zm0-15.260v7.230H21V3z"/>`],
+    ios: ["iPhone", `<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M10.500 18.500h3"/></g>`],
+    android: ["Android", `<path fill="currentColor" d="M4 17a8 8 0 0 1 3.300-6.500L5.700 7.700l1.300-.8 1.700 2.900a8.500 8.500 0 0 1 6.600 0L17 6.900l1.300.8-1.600 2.800A8 8 0 0 1 20 17zm4.500-2.300a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm7 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>`],
+    chrome: ["Chrome", `<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.600"/><path d="M12 8.400h8.200M8.900 13.800 4.800 6.700M15.100 13.800 11 20.900"/></g>`],
+    web: ["웹", `<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.500 12h17M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></g>`],
   };
 
-  function detectPlatforms(project) {
-    if (Array.isArray(project.platforms) && project.platforms.length) {
-      return project.platforms;
-    }
-    const text = [
-      ...(project.tags || []),
-      ...(project.stats || []).map((s) => s.value),
-    ]
-      .join(" ")
-      .toLowerCase();
-    const list = [];
-    if (/\bios\b|iphone/.test(text)) list.push("ios");
-    if (/mac|macos/.test(text)) list.push("macos");
-    if (/win|windows/.test(text)) list.push("windows");
-    if (/웹|web|browser/.test(text)) list.push("web");
-    return list;
-  }
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) =>
+    String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-  function renderPlatformIcons(platforms) {
-    return platforms
-      .filter((k) => PLATFORM_ICONS[k])
-      .map(
-        (k) =>
-          `<span class="os-badge" title="${PLATFORM_ICONS[k].title}" aria-label="${PLATFORM_ICONS[k].title}">${PLATFORM_ICONS[k].svg}</span>`
-      )
-      .join("");
-  }
-
-  function renderTagHtml(tag) {
-    const low = String(tag || "").toLowerCase();
-    if (low === "macos" || low === "mac") {
-      return `<span class="tag tag-os" title="macOS">${PLATFORM_ICONS.macos.svg}</span>`;
-    }
-    if (low === "windows" || low === "win") {
-      return `<span class="tag tag-os" title="Windows">${PLATFORM_ICONS.windows.svg}</span>`;
-    }
-    if (low === "ios" || low === "iphone") {
-      return `<span class="tag tag-os" title="iPhone / iOS">${PLATFORM_ICONS.ios.svg}</span>`;
-    }
-    return `<span class="tag">${escapeHtml(tag)}</span>`;
-  }
-
-  function renderLinkLabel(label) {
-    const low = String(label || "").toLowerCase();
-    if (low.includes("mac")) {
-      return `${PLATFORM_ICONS.macos.svg}<span>${escapeHtml(label)}</span>`;
-    }
-    if (low.includes("win")) {
-      return `${PLATFORM_ICONS.windows.svg}<span>${escapeHtml(label)}</span>`;
-    }
-    if (low.includes("ios") || low.includes("iphone")) {
-      return `${PLATFORM_ICONS.ios.svg}<span>${escapeHtml(label)}</span>`;
-    }
-    return `<span>${escapeHtml(label)}</span>`;
-  }
-
-  function loadStoredJson(key, fallback) {
+  function stored(key, fallback) {
     try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return fallback;
-      const parsed = JSON.parse(raw);
-      return parsed || fallback;
+      return JSON.parse(localStorage.getItem(key)) || fallback;
     } catch {
       return fallback;
     }
   }
 
-  const config = loadStoredJson(STORAGE_CONFIG_KEY, window.SITE_CONFIG || {});
-  const allProjects = loadStoredJson(STORAGE_PROJECTS_KEY, window.PROJECTS || []);
-  const projects = allProjects.filter((p) => !p.hidden && p.status !== "draft");
+  const config = stored(STORAGE_CONFIG_KEY, window.SITE_CONFIG || {});
+  const projects = stored(STORAGE_PROJECTS_KEY, window.PROJECTS || []).filter((p) => !p.hidden && p.status !== "draft");
+  const games = projects.filter((p) => p.category === "game");
+  const apps = projects.filter((p) => p.category !== "game" && !p.soon);
+  const soon = projects.filter((p) => p.category !== "game" && p.soon);
 
-  // DOM 요소
-  const brandNameEl = document.getElementById("brandName");
-  const creatorLinksEl = document.getElementById("creatorLinks");
-  const heroTitleEl = document.getElementById("heroTitle");
-  const heroSubtitleEl = document.getElementById("heroSubtitle");
-  const projectsGrid = document.getElementById("projectsGrid");
-  const emptyState = document.getElementById("emptyState");
-  const searchInput = document.getElementById("searchInput");
-  const searchClear = document.getElementById("searchClear");
-  const resetFilterBtn = document.getElementById("resetFilterBtn");
-  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
-  const filterIndicator = document.getElementById("filterIndicator");
+  // ===== 공통 조각 =====
+  // 바탕색 밝기에 따라 글자색을 정합니다. 관리 페이지에서 추가한 항목은 accentColor나 기본색을 씁니다.
+  function tileStyle(p) {
+    const raw = p.color || p.accentColor || "";
+    const hex = /^#[0-9a-f]{6}$/i.test(raw) ? raw : "#ffcf5a";
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    const light = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.2;
+    return `--tile:${hex};--on:${light ? "#1c1410" : "#ffffff"}`;
+  }
 
-  // 모달 요소
-  const modalBackdrop = document.getElementById("modalBackdrop");
-  const liquidModal = document.getElementById("liquidModal");
-  const modalCloseBtn = document.getElementById("modalCloseBtn");
-  const modalImage = document.getElementById("modalImage");
-  const modalVideo = document.getElementById("modalVideo");
-  const modalIframe = document.getElementById("modalIframe");
-  const videoOverlayControls = document.getElementById("videoOverlayControls");
-  const muteToggleBtn = document.getElementById("muteToggleBtn");
-  const iconMuted = document.getElementById("iconMuted");
-  const iconUnmuted = document.getElementById("iconUnmuted");
-  const fullscreenBtn = document.getElementById("fullscreenBtn");
-  const modalCategory = document.getElementById("modalCategory");
-  const modalTags = document.getElementById("modalTags");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalTagline = document.getElementById("modalTagline");
-  const modalDescription = document.getElementById("modalDescription");
-  const modalStats = document.getElementById("modalStats");
-  const modalLinks = document.getElementById("modalLinks");
+  const osIcons = (p) =>
+    `<span class="oses">${(p.platforms || [])
+      .filter((k) => OS[k])
+      .map((k) => `<svg viewBox="0 0 24 24" role="img" aria-label="${OS[k][0]}"><title>${OS[k][0]}</title>${OS[k][1]}</svg>`)
+      .join("")}</span>`;
 
-  let activeCategory = "all";
-  let searchQuery = "";
-  let activeModalCleanup = null;
-  const cardCleanups = [];
+  const linkBtn = (l) =>
+    `<a class="btn${l.primary ? "" : " line"}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`;
 
-  function initSiteConfig() {
-    if (config.brandName) {
-      const textEl = brandNameEl.querySelector(".brand-text");
-      if (textEl) textEl.textContent = config.brandName;
+  const BADGE = `<span class="badge">출시 예정</span>`;
+
+  const points = (p) =>
+    p.points && p.points.length
+      ? `<ul class="points">${p.points.map((t) => `<li><svg viewBox="0 0 18 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12.5 4 4 8-9"/></svg><span>${esc(t)}</span></li>`).join("")}</ul>`
+      : "";
+
+  const youtubeId = (url) => (String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
+
+  // 투명 배경 창 스크린샷·그림은 테두리를 따로 두르지 않습니다.
+  const isBare = (p) => /nooptoken\.webp$|\.svg$/.test(p.imageUrl || "");
+
+  function media(p) {
+    if (p.videoUrl && !youtubeId(p.videoUrl)) {
+      return `<video src="${esc(p.videoUrl)}" autoplay muted loop playsinline></video>`;
     }
-    if (config.heroTitle) heroTitleEl.innerHTML = config.heroTitle;
-    if (config.heroSubtitle) heroSubtitleEl.textContent = config.heroSubtitle;
+    return p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="" loading="lazy" decoding="async" />` : "";
+  }
 
-    if (config.creator && Array.isArray(config.creator.links)) {
-      creatorLinksEl.innerHTML = config.creator.links
-        .map(
-          (link) =>
-            `<a class="header-link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`
-        )
-        .join("");
+  const nameRow = (p) => `
+    <div class="name">
+      ${p.icon ? `<img src="${esc(p.icon)}" alt="" />` : ""}
+      <h3><button class="open" type="button" data-open="${esc(p.id)}" aria-haspopup="dialog">${esc(p.title)}</button></h3>
+    </div>`;
+
+  // ===== 목록 =====
+  function appCard(p) {
+    const primary = (p.links || []).filter((l) => l.primary);
+    return `
+      <article class="app${p.portrait ? " portrait" : ""}${isBare(p) ? " bare" : ""}" style="${tileStyle(p)}">
+        <div class="txt">
+          ${nameRow(p)}
+          <p class="tag">${esc(p.tagline)}</p>
+          ${points(p)}
+          <div class="acts">${p.soon ? BADGE : primary.map(linkBtn).join("")}${osIcons(p)}</div>
+        </div>
+        <div class="shot">${media(p)}</div>
+      </article>`;
+  }
+
+  function gameCard(p, i) {
+    const main = (p.links || []).find((l) => l.primary);
+    return `
+      <article class="game${i === 0 ? " lead" : ""}${p.portrait ? " portrait" : ""}" style="${tileStyle(p)}">
+        <div class="pic">${media(p)}</div>
+        <div class="txt">
+          ${nameRow(p)}
+          <p class="tag">${esc(p.tagline)}</p>
+          ${main ? `<div class="acts">${linkBtn(main)}</div>` : ""}
+        </div>
+      </article>`;
+  }
+
+  if (config.brandName) $("brandName").textContent = config.brandName;
+  if (config.heroTitle) $("heroTitle").textContent = config.heroTitle;
+  $("heroSubtitle").textContent = config.heroSubtitle || "";
+  $("creatorLinks").innerHTML = ((config.creator && config.creator.links) || [])
+    .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`)
+    .join("");
+  $("countApps").textContent = `${apps.length}개`;
+  $("countGames").textContent = `${games.length}개`;
+  $("footerText").textContent = `© ${new Date().getFullYear()} ${config.brandName || "SunGomi"}`;
+  $("appsGrid").innerHTML = apps.map(appCard).join("");
+  $("soonGrid").innerHTML = soon.map(appCard).join("");
+  $("soon").hidden = !soon.length;
+  $("gamesGrid").classList.toggle("trio", games.length > 1 && (games.length - 1) % 3 === 0);
+  $("gamesGrid").innerHTML = games.map(gameCard).join("");
+  $("apps").hidden = !apps.length;
+  $("games").hidden = !games.length;
+
+  // 관리 페이지에서 이 브라우저에 올려 둔 영상이 있으면 이미지 대신 재생
+  async function localVideoUrl(p) {
+    if (p.videoSourceType !== "local" || !window.MediaStore) return null;
+    try {
+      const rec = await window.MediaStore.getVideo(p.localVideoId || p.id);
+      return rec && rec.blob ? URL.createObjectURL(rec.blob) : null;
+    } catch {
+      return null;
     }
   }
+  projects.forEach(async (p) => {
+    const url = await localVideoUrl(p);
+    if (!url) return;
+    const btn = [...document.querySelectorAll("[data-open]")].find((b) => b.dataset.open === p.id);
+    const box = btn.closest("article").querySelector(".shot, .pic");
+    box.innerHTML = `<video src="${url}" autoplay muted loop playsinline></video>`;
+  });
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  // ===== 해 둘레에 앱 아이콘 띄우기 =====
+  const SPOTS = [[9, 47, -8], [17, 20, 7], [39, 6, -5], [64, 7, 6], [87, 22, -7], [94, 47, 8]];
+  $("den").insertAdjacentHTML(
+    "beforeend",
+    [...apps, ...soon]
+      .filter((p) => p.icon)
+      .slice(0, SPOTS.length)
+      .map(
+        (p, i) => `
+        <button class="orbit" type="button" data-open="${esc(p.id)}" aria-label="${esc(p.title)} 자세히 보기" title="${esc(p.title)}"
+          style="--x:${SPOTS[i][0]}%;--y:${SPOTS[i][1]}%;--r:${SPOTS[i][2]}deg;--d:${-i * 1.3}s"><img src="${esc(p.icon)}" alt="" /></button>`
+      )
+      .join("")
+  );
+
+  // 곰의 눈동자 반짝임이 커서를 따라갑니다
+  const shines = document.querySelectorAll(".shine");
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    addEventListener("pointermove", (e) => {
+      const box = $("den").getBoundingClientRect();
+      if (box.bottom < 0) return;
+      const dx = e.clientX - (box.left + box.width / 2);
+      const dy = e.clientY - (box.top + box.height / 2);
+      const d = Math.hypot(dx, dy) || 1;
+      const reach = Math.min(8, d / 30);
+      const move = `translate(${((dx / d) * reach).toFixed(1)} ${((dy / d) * reach).toFixed(1)})`;
+      shines.forEach((s) => s.setAttribute("transform", move));
+    }, { passive: true });
   }
 
-  function renderSimpleMarkdown(text) {
-    let html = escapeHtml(text || "");
-    html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
-    html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-    html = html.replace(
-      /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
-    );
-    html = html.replace(/\n/g, "<br />");
-    return html;
+  // ===== 상세 창 (주소: #항목id) =====
+  const detail = $("detail");
+  const body = $("detailBody");
+  let current = null;
+  let pushed = false;
+
+  function rich(text) {
+    return esc(text)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/\n/g, "<br />");
   }
 
-  function getYoutubeEmbedUrl(url) {
-    if (!url) return null;
-    const match = url.match(
-      /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
-    );
-    if (!match) return null;
-    return `https://www.youtube.com/embed/${match[1]}?autoplay=1&mute=1&loop=1&playlist=${match[1]}&playsinline=1`;
-  }
+  function show(p) {
+    current = p;
+    const yt = youtubeId(p.videoUrl);
+    const gallery = p.gallery && p.gallery.length ? p.gallery : [{ src: p.imageUrl, alt: `${p.title} 화면`, portrait: p.portrait }];
+    const useVideo = Boolean(p.videoUrl);
+    const fill = p.category === "game" && !p.portrait && !useVideo;
 
-  async function bindCardMedia(mediaWrap, project, cleanups) {
-    const imgEl = mediaWrap.querySelector(".card-image");
-    const videoEl = mediaWrap.querySelector(".card-video");
-
-    if (project.videoSourceType === "local" && window.MediaStore) {
-      try {
-        const record = await window.MediaStore.getVideo(project.localVideoId || project.id);
-        if (record && record.blob) {
-          const blobUrl = URL.createObjectURL(record.blob);
-          imgEl.hidden = true;
-          videoEl.hidden = false;
-          videoEl.src = blobUrl;
-          videoEl.play().catch(() => {});
-          cleanups.push(() => URL.revokeObjectURL(blobUrl));
-          return;
+    body.innerHTML = `
+      <div style="${tileStyle(p)}">
+        <div class="view${fill ? " fill" : ""}" id="view">${
+          yt
+            ? `<iframe src="https://www.youtube.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&playsinline=1" title="${esc(p.title)} 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+            : useVideo
+              ? `<video src="${esc(p.videoUrl)}" autoplay muted loop playsinline controls></video>`
+              : gallery[0].src
+                ? `<img src="${esc(gallery[0].src)}" alt="${esc(gallery[0].alt)}" />`
+                : ""
+        }</div>
+        ${
+          gallery.length > 1
+            ? `<div class="thumbs">${gallery
+                .map((g, i) => `<button type="button" data-shot="${i}" aria-label="${esc(g.alt)}" aria-current="${!useVideo && i === 0}"><img src="${esc(g.src)}" alt="" /></button>`)
+                .join("")}</div>`
+            : ""
         }
-      } catch {
-        // fallback to image
-      }
-    }
+      </div>
+      <div class="info">
+        <div class="name">${p.icon ? `<img src="${esc(p.icon)}" alt="" />` : ""}<h2 id="detailTitle">${esc(p.title)}</h2></div>
+        <p class="desc">${rich(p.description)}</p>
+        <div class="acts">${p.soon ? BADGE : ""}${(p.links || []).map(linkBtn).join("")}${osIcons(p)}<span class="release" id="release"></span></div>
+        ${
+          p.features && p.features.length
+            ? `<div class="feats">${p.features.map((f) => `<div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join("")}</div>`
+            : ""
+        }
+        ${
+          p.steps && p.steps.length
+            ? `<div class="start"><h3>${esc(p.stepsTitle || "시작하는 방법")}</h3><ol>${p.steps.map((s) => `<li>${rich(s)}</li>`).join("")}</ol></div>`
+            : ""
+        }
+        <dl class="facts">
+          ${(p.stats || []).map((s) => `<dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd>`).join("")}
+          ${(p.tags || []).length ? `<dt>키워드</dt><dd>${p.tags.map(esc).join(" · ")}</dd>` : ""}
+        </dl>
+        ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+      </div>`;
 
-    const ytEmbed = getYoutubeEmbedUrl(project.videoUrl);
-    if (project.videoUrl && !ytEmbed) {
-      imgEl.hidden = true;
-      videoEl.hidden = false;
-      videoEl.src = project.videoUrl;
-      videoEl.play().catch(() => {});
+    body.querySelectorAll("[data-shot]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const g = gallery[Number(b.dataset.shot)];
+        $("view").classList.toggle("fill", fill);
+        $("view").innerHTML = `<img src="${esc(g.src)}" alt="${esc(g.alt)}" />`;
+        body.querySelectorAll("[data-shot]").forEach((x) => x.setAttribute("aria-current", String(x === b)));
+      })
+    );
+
+    if (!detail.open) detail.showModal();
+    detail.scrollTop = 0;
+    showRelease(p);
+    localVideoUrl(p).then((url) => {
+      if (url && current === p) $("view").innerHTML = `<video src="${url}" autoplay muted loop playsinline controls></video>`;
+    });
+  }
+
+  // 최신 버전은 GitHub에서 바로 읽습니다. 실패하면 표시하지 않습니다.
+  const releases = {};
+  async function showRelease(p) {
+    const link = (p.links || []).find((l) => /github\.com\/[^/]+\/[^/]+\/releases/.test(l.url));
+    if (!link) return;
+    const repo = link.url.match(/github\.com\/([^/]+\/[^/]+)\/releases/)[1];
+    try {
+      releases[repo] ||= fetch(`https://api.github.com/repos/${repo}/releases/latest`).then((r) => (r.ok ? r.json() : null));
+      const rel = await releases[repo];
+      if (rel && rel.tag_name && current === p) {
+        $("release").textContent = `최신 ${rel.tag_name} · ${new Date(rel.published_at).toLocaleDateString("ko-KR")}`;
+      }
+    } catch {
+      delete releases[repo];
+    }
+  }
+
+  function syncToHash() {
+    let id = "";
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      // 잘못된 주소는 무시
+    }
+    const p = projects.find((x) => String(x.id) === id);
+    if (p) {
+      if (p !== current) show(p);
+    } else if (detail.open) {
+      detail.close();
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open]");
+    if (!b) return;
+    pushed = true;
+    location.hash = encodeURIComponent(b.dataset.open);
+  });
+  $("detailClose").addEventListener("click", () => detail.close());
+  detail.addEventListener("click", (e) => {
+    if (e.target === detail) detail.close();
+  });
+  detail.addEventListener("close", () => {
+    const wasOnDetail = current && decodeURIComponent(location.hash.slice(1)) === String(current.id);
+    current = null;
+    body.innerHTML = "";
+    if (!wasOnDetail) return;
+    // 카드에서 열었으면 뒤로 가기로, 주소로 바로 들어왔으면 주소만 정리
+    if (pushed) history.back();
+    else history.replaceState(null, "", location.pathname + location.search);
+    pushed = false;
+  });
+  addEventListener("hashchange", syncToHash);
+  syncToHash();
+
+  // ===== 관리 페이지 진입 (로고 5번 연속 클릭 또는 Ctrl+Shift+A) =====
+  let clicks = 0;
+  let timer = null;
+  $("brand").addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0 });
+    clearTimeout(timer);
+    if (++clicks >= 5) {
+      location.href = "./admin.html";
       return;
     }
-
-    videoEl.hidden = true;
-    imgEl.hidden = false;
-    imgEl.src = project.imageUrl || "";
-    imgEl.alt = project.title || "";
-  }
-
-  function updateCategoryCounts() {
-    const counts = { all: projects.length, game: 0, program: 0, webapp: 0 };
-    projects.forEach((p) => {
-      if (counts[p.category] !== undefined) counts[p.category]++;
-    });
-    Object.keys(counts).forEach((key) => {
-      const el = document.getElementById(`count-${key}`);
-      if (el) el.textContent = counts[key];
-    });
-  }
-
-  function updateFilterIndicator() {
-    const activeBtn = filterButtons.find((btn) => btn.dataset.category === activeCategory);
-    if (!activeBtn || !filterIndicator) return;
-    const dockRect = activeBtn.parentElement.getBoundingClientRect();
-    const btnRect = activeBtn.getBoundingClientRect();
-    const offsetLeft = btnRect.left - dockRect.left - 4;
-    filterIndicator.style.width = `${btnRect.width}px`;
-    filterIndicator.style.transform = `translateX(${offsetLeft}px)`;
-  }
-
-  function renderProjects() {
-    while (cardCleanups.length) {
-      const cleanup = cardCleanups.pop();
-      cleanup();
-    }
-
-    const q = searchQuery.trim().toLowerCase();
-    const filtered = projects.filter((p) => {
-      const matchesCat = activeCategory === "all" || p.category === activeCategory;
-      const matchesSearch =
-        !q ||
-        p.title.toLowerCase().includes(q) ||
-        p.tagline.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        (p.tags || []).some((t) => t.toLowerCase().includes(q));
-      return matchesCat && matchesSearch;
-    });
-
-    projectsGrid.innerHTML = "";
-    emptyState.hidden = filtered.length > 0;
-
-    filtered.forEach((project) => {
-      const card = document.createElement("article");
-      card.className = "project-card";
-      card.style.setProperty("--accent", project.accentColor || "#2563eb");
-      card.tabIndex = 0;
-      card.setAttribute("role", "button");
-      card.setAttribute("aria-label", `${project.title} 상세 보기`);
-
-      const platforms = detectPlatforms(project);
-      const nonOsTags = (project.tags || []).filter(
-        (t) => !/^(macos|mac|windows|win|ios|iphone)$/i.test(String(t).trim())
-      );
-
-      card.innerHTML = `
-        <div class="card-media">
-          <img class="card-image" loading="lazy" alt="" />
-          <video class="card-video" autoplay muted loop playsinline hidden></video>
-        </div>
-        <div class="card-body">
-          <div class="card-title-row">
-            <h3 class="card-title">${escapeHtml(project.title)}</h3>
-            <span class="category-chip">${escapeHtml(project.categoryLabel || project.category)}</span>
-          </div>
-          <p class="card-tagline">${escapeHtml(project.tagline)}</p>
-          <div class="card-tags">
-            ${nonOsTags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
-          </div>
-          <div class="card-footer">
-            <div class="card-platforms">${renderPlatformIcons(platforms)}</div>
-            <span class="card-cta-label">보기 →</span>
-          </div>
-        </div>
-      `;
-
-      bindCardMedia(card.querySelector(".card-media"), project, cardCleanups);
-
-      card.addEventListener("click", () => openModal(project));
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openModal(project);
-        }
-      });
-
-      projectsGrid.appendChild(card);
-    });
-  }
-
-  async function openModal(project) {
-    if (activeModalCleanup) {
-      activeModalCleanup();
-      activeModalCleanup = null;
-    }
-
-    modalCategory.textContent = project.categoryLabel || project.category.toUpperCase();
-    modalTitle.textContent = project.title;
-    modalTagline.textContent = project.tagline;
-    modalDescription.innerHTML = renderSimpleMarkdown(project.description);
-
-    modalTags.innerHTML = (project.tags || [])
-      .map((t) => renderTagHtml(t))
-      .join("");
-
-    modalStats.innerHTML = (project.stats || [])
-      .map((s) => {
-        const isPlat = s.label === "플랫폼";
-        const valHtml = isPlat
-          ? `<div class="stat-value stat-platforms">${renderPlatformIcons(detectPlatforms(project))}</div>`
-          : `<div class="stat-value">${escapeHtml(s.value)}</div>`;
-        return `
-        <div class="stat-box">
-          <div class="stat-label">${escapeHtml(s.label)}</div>
-          ${valHtml}
-        </div>
-      `;
-      })
-      .join("");
-
-    modalLinks.innerHTML = (project.links || [])
-      .map(
-        (link) => `
-        <a
-          class="modal-link-btn ${link.primary ? "primary" : "secondary"}"
-          href="${escapeHtml(link.url)}"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          ${renderLinkLabel(link.label)}
-          <span>↗</span>
-        </a>
-      `
-      )
-      .join("");
-
-    // 미디어 표시 (로컬 영상 / URL 영상 / YouTube / 공식 이미지)
-    modalImage.hidden = true;
-    modalVideo.hidden = true;
-    modalIframe.hidden = true;
-    videoOverlayControls.hidden = true;
-    modalIframe.src = "";
-    modalVideo.pause();
-    modalVideo.removeAttribute("src");
-
-    let shownVideo = false;
-
-    if (project.videoSourceType === "local" && window.MediaStore) {
-      try {
-        const record = await window.MediaStore.getVideo(project.localVideoId || project.id);
-        if (record && record.blob) {
-          const blobUrl = URL.createObjectURL(record.blob);
-          modalVideo.hidden = false;
-          videoOverlayControls.hidden = false;
-          modalVideo.muted = true;
-          updateMuteIcons(true);
-          modalVideo.src = blobUrl;
-          modalVideo.play().catch(() => {});
-          activeModalCleanup = () => URL.revokeObjectURL(blobUrl);
-          shownVideo = true;
-        }
-      } catch {
-        // fallback
-      }
-    }
-
-    if (!shownVideo) {
-      const ytEmbed = getYoutubeEmbedUrl(project.videoUrl);
-      if (project.videoUrl && ytEmbed) {
-        modalIframe.hidden = false;
-        modalIframe.src = ytEmbed;
-        shownVideo = true;
-      } else if (project.videoUrl) {
-        modalVideo.hidden = false;
-        videoOverlayControls.hidden = false;
-        modalVideo.muted = true;
-        updateMuteIcons(true);
-        modalVideo.src = project.videoUrl;
-        modalVideo.play().catch(() => {});
-        shownVideo = true;
-      }
-    }
-
-    if (!shownVideo) {
-      modalImage.hidden = false;
-      modalImage.src = project.imageUrl || "";
-      modalImage.alt = project.title || "";
-    }
-
-    document.body.classList.add("modal-open");
-    modalBackdrop.classList.add("open");
-    modalBackdrop.setAttribute("aria-hidden", "false");
-    liquidModal.scrollTop = 0;
-
-    liquidModal.animate(
-      [
-        { transform: "translateY(12px) scale(0.98)", opacity: 0 },
-        { transform: "translateY(0) scale(1)", opacity: 1 },
-      ],
-      {
-        duration: 240,
-        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-        fill: "both",
-      }
-    );
-  }
-
-  function closeModal() {
-    if (!modalBackdrop.classList.contains("open")) return;
-    modalBackdrop.classList.remove("open");
-    modalBackdrop.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-    modalIframe.src = "";
-    modalVideo.pause();
-    if (activeModalCleanup) {
-      activeModalCleanup();
-      activeModalCleanup = null;
-    }
-  }
-
-  function updateMuteIcons(isMuted) {
-    iconMuted.hidden = !isMuted;
-    iconUnmuted.hidden = isMuted;
-  }
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeCategory = btn.dataset.category;
-      filterButtons.forEach((b) => {
-        const isActive = b === btn;
-        b.classList.toggle("active", isActive);
-        b.setAttribute("aria-selected", String(isActive));
-      });
-      updateFilterIndicator();
-      renderProjects();
-    });
+    timer = setTimeout(() => { clicks = 0; }, 1500);
   });
-
-  searchInput.addEventListener("input", (e) => {
-    searchQuery = e.target.value;
-    searchClear.hidden = searchQuery.length === 0;
-    renderProjects();
-  });
-
-  searchClear.addEventListener("click", () => {
-    searchInput.value = "";
-    searchQuery = "";
-    searchClear.hidden = true;
-    searchInput.focus();
-    renderProjects();
-  });
-
-  resetFilterBtn.addEventListener("click", () => {
-    activeCategory = "all";
-    searchQuery = "";
-    searchInput.value = "";
-    searchClear.hidden = true;
-    filterButtons.forEach((b) => {
-      const isActive = b.dataset.category === "all";
-      b.classList.toggle("active", isActive);
-      b.setAttribute("aria-selected", String(isActive));
-    });
-    updateFilterIndicator();
-    renderProjects();
-  });
-
-  modalCloseBtn.addEventListener("click", closeModal);
-  modalBackdrop.addEventListener("click", (e) => {
-    if (e.target === modalBackdrop) closeModal();
-  });
-  // 숨겨진 관리자 페이지 진입 (단축키 Ctrl+Shift+A 또는 로고 5회 연속 클릭)
-  let logoClicks = 0;
-  let logoClickTimer = null;
-  if (brandNameEl) {
-    brandNameEl.addEventListener("click", (e) => {
-      e.preventDefault();
-      logoClicks += 1;
-      clearTimeout(logoClickTimer);
-      if (logoClicks >= 5) {
-        logoClicks = 0;
-        window.location.href = "./admin.html";
-        return;
-      }
-      logoClickTimer = setTimeout(() => {
-        logoClicks = 0;
-      }, 1500);
-    });
-  }
-
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
       e.preventDefault();
-      window.location.href = "./admin.html";
+      location.href = "./admin.html";
     }
   });
-
-  muteToggleBtn.addEventListener("click", () => {
-    modalVideo.muted = !modalVideo.muted;
-    updateMuteIcons(modalVideo.muted);
-  });
-
-  fullscreenBtn.addEventListener("click", () => {
-    const target = modalVideo.hidden ? modalIframe : modalVideo;
-    if (target.requestFullscreen) target.requestFullscreen();
-  });
-
-  window.addEventListener("resize", updateFilterIndicator);
-
-  initSiteConfig();
-  updateCategoryCounts();
-  renderProjects();
-  requestAnimationFrame(updateFilterIndicator);
 })();
