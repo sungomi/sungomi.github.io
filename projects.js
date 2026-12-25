@@ -152,7 +152,12 @@ window.PROJECTS = [
       { src: "./images/nooptoken-mini.webp", alt: "NoopToken 미니 위젯", portrait: true },
       { src: "./images/nooptoken-dark.webp", alt: "NoopToken 다크 모드" },
     ],
-    note: "로그인 정보와 설정은 내 컴퓨터의 사용자 폴더(.nooptoken.json)에 저장됩니다.",
+    warning: [
+      "로그인 토큰은 내 컴퓨터의 `.nooptoken.json` 파일에 **암호화되지 않은 채** 저장됩니다. 이 파일을 다른 사람에게 보내지 마세요.",
+      "토큰은 한도를 확인할 때 해당 서비스의 공식 서버에만 보냅니다. 제작자에게는 오지 않습니다.",
+      "앱의 **계정 연동 → 연동 해제**를 누르면 그 도구의 토큰이 지워집니다. 앱을 지울 때는 사용자 폴더의 `.nooptoken.json`도 함께 지우세요.",
+    ],
+    warningTitle: "로그인 정보는 이렇게 보관합니다",
     stats: [
       { label: "지원 도구", value: "Antigravity · Claude · Cursor · ChatGPT(Codex)" },
       { label: "설치", value: "Python 없이 바로 실행" },
@@ -171,6 +176,12 @@ window.PROJECTS = [
     platforms: ["android", "windows"],
     tagline: "삼성 패스 비밀번호를 맥 암호 앱과 Chrome으로 옮기는 변환기",
     points: ["갤럭시에서 아이폰·맥으로 넘어갈 때", "변환은 내 기기 안에서만"],
+    caution: "변환한 파일에는 비밀번호가 그대로 보입니다. 옮긴 뒤 꼭 삭제하세요.",
+    warning: [
+      "변환된 CSV에는 **비밀번호가 암호화되지 않은 채** 들어 있습니다. 엑셀 형식에는 OTP와 보안 메모도 들어갑니다.",
+      "iCloud Drive, OneDrive, Google Drive처럼 자동으로 올라가는 폴더에는 저장하지 마세요.",
+      "가져오기가 끝나면 CSV와 `.spass` 파일을 지우고 휴지통도 비우세요.",
+    ],
     description:
       "삼성 패스에서 내보낸 `.spass` 파일은 다른 비밀번호 앱에서 열리지 않습니다. spass2csv는 이 파일을 애플 암호 앱이나 Chrome이 읽을 수 있는 CSV로 바꿉니다.\n\n갤럭시에서 아이폰이나 맥으로 넘어갈 때, 저장해 둔 로그인 정보를 하나씩 다시 입력하지 않아도 됩니다.",
     tags: ["Android", "Windows", "오프라인"],
@@ -189,9 +200,9 @@ window.PROJECTS = [
       "갤럭시에서 **삼성 패스 → 설정 → 데이터 내보내기**로 `.spass` 파일을 만들고, 이때 정한 비밀번호를 기억해 둡니다.",
       "spass2csv에서 파일을 고르고 그 비밀번호를 입력한 뒤 저장 형식을 선택합니다.",
       "맥의 **암호 앱 → 파일 → 암호 가져오기**에서 만든 CSV를 고릅니다.",
-      "가져오기가 끝나면 CSV와 `.spass` 파일을 삭제합니다.",
+      "가져오기가 끝나면 CSV와 `.spass` 파일을 삭제하고 휴지통도 비웁니다.",
     ],
-    note: "변환된 CSV에는 비밀번호가 암호화되지 않은 채 들어 있습니다. 가져오기용 CSV는 엑셀로 열어 저장하면 숫자 아이디가 망가지니 주의하세요. 삼성전자·애플과 관계없는 개인 프로젝트입니다.",
+    note: "가져오기용 CSV는 엑셀로 열어 저장하면 숫자 아이디가 망가지니 주의하세요. 삼성전자·애플과 관계없는 개인 프로젝트입니다.",
     stats: [
       { label: "변환", value: ".spass → .csv" },
       { label: "지원", value: "Android · Windows (.NET Framework 4)" },

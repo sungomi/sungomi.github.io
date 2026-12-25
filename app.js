@@ -91,6 +91,7 @@
           ${nameRow(p)}
           <p class="tag">${esc(p.tagline)}</p>
           ${points(p)}
+          ${p.caution ? `<p class="caution">${esc(p.caution)}</p>` : ""}
           <div class="acts">${p.soon ? BADGE : primary.map(linkBtn).join("")}${p.inbox === "testers" ? inboxBtn(p) : ""}${osIcons(p)}</div>
         </div>
         <div class="shot">${media(p)}</div>
@@ -218,6 +219,11 @@
       <div class="info">
         <div class="name">${p.icon ? `<img src="${esc(p.icon)}" alt="" />` : ""}<h2 id="detailTitle">${esc(p.title)}</h2></div>
         <p class="desc">${rich(p.description)}</p>
+        ${
+          p.warning
+            ? `<div class="warn"><h3>${esc(p.warningTitle || "받기 전에 확인하세요")}</h3><ul>${p.warning.map((t) => `<li>${rich(t)}</li>`).join("")}</ul></div>`
+            : ""
+        }
         <div class="acts">${p.soon ? BADGE : ""}${(p.links || []).map(linkBtn).join("")}${p.inbox ? inboxBtn(p) : ""}${osIcons(p)}<span class="release" id="release"></span></div>
         ${
           p.features && p.features.length

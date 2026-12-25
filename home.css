@@ -234,3 +234,20 @@ html:has(dialog[open]) { overflow: hidden; }
 #inbox .result:empty { display: none; }
 #inbox .sent > :not(h2, .which, .result) { display: none; }
 @media (max-width: 720px) { #inbox { width: 100%; } }
+
+/* 받기 전에 알아야 할 것 */
+.caution { margin-top: 16px; padding: 10px 14px; border-radius: 12px; border: 2px solid currentColor; font-size: 15px; line-height: 1.5; font-weight: 700; max-width: 34em; }
+.warn { margin-top: 22px; padding: 18px 22px; border-radius: 16px; background: color-mix(in srgb, var(--sun-disc) 24%, var(--bg)); border: 2px solid var(--sun); font-size: 16px; }
+.warn h3 { font-size: 18px; font-weight: 800; }
+.warn ul { margin-top: 8px; padding-left: 20px; display: grid; gap: 6px; }
+
+/* 개인정보 안내 페이지 */
+.plain-top { background: var(--sun); color: var(--hero-ink); }
+.plain { max-width: 780px; padding-block: 48px 80px; }
+.plain h1 { font: 42px/1.2 var(--display); }
+.plain .date { margin-top: 8px; color: var(--soft); }
+.plain h2 { margin-top: 44px; font-size: 25px; line-height: 1.3; font-weight: 800; }
+.plain h3 { margin-top: 26px; font-size: 19px; font-weight: 750; }
+.plain p { margin-top: 10px; }
+.plain ul { margin-top: 10px; padding-left: 22px; display: grid; gap: 6px; }
+.plain .btn { margin-top: 18px; border: 0; cursor: pointer; font-family: inherit; --on: var(--ink); --tile: var(--bg); }

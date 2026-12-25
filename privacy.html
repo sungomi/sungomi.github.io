@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>개인정보 안내 — SunGomi</title>
+  <meta name="description" content="SunGomi 홈페이지와 앱, 게임이 어떤 정보를 저장하고 언제 지우는지 안내합니다." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
+  <link rel="stylesheet" href="./home.css?v=15" />
+</head>
+<body>
+  <header class="plain-top">
+    <div class="wrap top">
+      <a class="brand" href="./"><img src="./favicon.svg" alt="" /><span>SunGomi</span></a>
+      <nav aria-label="바로가기"><a href="./#apps">앱</a><a href="./#games">게임</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap plain">
+    <h1>개인정보 안내</h1>
+    <p class="date">2026년 12월 25일부터 적용</p>
+    <p>SunGomi는 개인이 만들고 운영합니다. 필요한 정보만 받고, 팔거나 광고에 쓰지 않습니다.</p>
+
+    <h2>홈페이지에서 받는 정보</h2>
+    <h3>테스트 신청</h3>
+    <ul>
+      <li>받는 것: 이메일 주소, 신청한 앱, 신청 시각</li>
+      <li>쓰는 곳: 앱 테스트 초대와 안내. 초대할 때 이메일을 Google Play 테스터 목록에 등록합니다.</li>
+      <li>지우는 때: 테스트가 끝나면 삭제합니다. 늦어도 신청 후 1년 안에 삭제합니다.</li>
+    </ul>
+    <h3>버그 신고</h3>
+    <ul>
+      <li>받는 것: 적어 주신 내용, 브라우저 종류, 화면 크기, 보낸 시각</li>
+      <li>쓰는 곳: 오류의 원인을 찾고 고치는 일</li>
+      <li>지우는 때: 처리가 끝나면 삭제합니다. 늦어도 1년 안에 삭제합니다.</li>
+    </ul>
+    <h3>문의·삭제 요청</h3>
+    <ul>
+      <li>받는 것: 문의 내용, 답장받을 이메일 주소, 보낸 시각</li>
+      <li>쓰는 곳: 요청 처리와 답장</li>
+      <li>지우는 때: 처리가 끝나면 삭제합니다. 늦어도 1년 안에 삭제합니다.</li>
+    </ul>
+
+    <h2>게임에서 저장하는 정보</h2>
+    <h3>광운대 겨울 서바이벌</h3>
+    <ul>
+      <li>Google 계정으로 로그인하지만 이름과 이메일은 저장하지 않습니다. 계정 번호를 알아볼 수 없게 바꾼 값만 씁니다.</li>
+      <li>닉네임은 다른 사람이 쓰지 못하도록 저장하고, 30일 동안 쓰지 않으면 지워집니다.</li>
+      <li>닉네임, 학과, 킬 수는 순위에 공개됩니다. 순위는 한 시간마다 새로 시작합니다.</li>
+    </ul>
+    <h3>SUNBIT</h3>
+    <ul>
+      <li>Google 계정으로 로그인합니다. 로그인 정보(계정 번호, 이메일, 이름, 프로필 사진 주소)는 로그인을 처리하는 Firebase에 보관됩니다.</li>
+      <li>게임 이름, 가상 자산, 거래 기록, 채팅은 로그인한 다른 참가자도 볼 수 있습니다. 이메일은 다른 참가자에게 보이지 않습니다.</li>
+      <li>게임 기록은 서비스를 운영하는 동안 보관하고, 삭제를 요청하면 지웁니다.</li>
+    </ul>
+
+    <h2>앱이 저장하는 정보</h2>
+    <ul>
+      <li><strong>NoopToken</strong>: 로그인 토큰과 설정을 내 컴퓨터의 <code>.nooptoken.json</code>에 암호화하지 않고 저장합니다. 토큰은 해당 서비스의 공식 서버에만 보내고, 제작자에게는 보내지 않습니다.</li>
+      <li><strong>spass2csv</strong>: 파일과 비밀번호를 내 기기 안에서만 처리합니다.</li>
+      <li><strong>SideComment</strong>: 개인정보를 모으지 않습니다. <a href="https://github.com/sungomi/SideComment/blob/main/PRIVACY.md">SideComment 개인정보처리방침</a></li>
+    </ul>
+
+    <h2>정보를 맡기는 곳</h2>
+    <ul>
+      <li>Google Firebase: 홈페이지에서 받은 글과 SUNBIT 데이터를 저장합니다. 홈페이지에서 받은 글은 운영자만 볼 수 있습니다.</li>
+      <li>GitHub Pages: 이 홈페이지를 보여 줍니다. GitHub이 보안을 위해 방문자의 IP 주소를 기록할 수 있습니다.</li>
+      <li>Google Fonts, jsDelivr: 글꼴을 불러옵니다. 이때 IP 주소가 전달됩니다.</li>
+    </ul>
+    <p>방문자를 추적하는 분석 도구나 광고는 쓰지 않습니다.</p>
+
+    <h2>내 정보를 보거나 지우려면</h2>
+    <p>신청 취소, 내 정보 확인, 수정, 삭제를 언제든 요청할 수 있습니다. 보내 주신 이메일로 답장합니다.</p>
+    <button class="btn" type="button" data-inbox="asks" data-app="home" data-title="SunGomi">문의·삭제 요청하기</button>
+  </main>
+
+  <footer class="foot"><div class="wrap"><p>© 2026 SunGomi</p><a href="./">홈으로</a></div></footer>
+
+  <dialog id="inbox" aria-labelledby="inboxTitle">
+    <button class="shut" id="inboxClose" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+    <div id="inboxBody"></div>
+  </dialog>
+  <script src="./inbox.js?v=4"></script>
+</body>
+</html>
