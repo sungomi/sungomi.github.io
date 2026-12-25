@@ -300,13 +300,13 @@ window.PROJECTS = [
       { src: "./images/kwangwoon-lobby.webp?v=2", alt: "게임에 처음 접속하면 보이는 시작 화면" },
       { src: "./images/kwangwoon.webp?v=2", alt: "하늘에서 내려다본 눈 덮인 광운대 캠퍼스" },
     ],
-    note: "무료 서버라 한동안 아무도 없었다면 처음 열릴 때 1분쯤 걸릴 수 있습니다. 지도 데이터 © OpenStreetMap contributors.",
+    note: "지도 데이터 © OpenStreetMap contributors.",
     stats: [
       { label: "장르", value: "3D 슈팅 · 실시간 PvP" },
       { label: "조작", value: "PC 키보드 · 마우스 (WASD 이동, Shift 달리기), 휴대폰 터치" },
     ],
     links: [
-      { label: "플레이", url: "https://kwangwoon-winter-survival.onrender.com", primary: true },
+      { label: "플레이", url: "https://kwsurvival.cloud/", primary: true },
       { label: "GitHub", url: "https://github.com/sungomi/kwangwoon-winter-survival", primary: false },
     ],
   },
